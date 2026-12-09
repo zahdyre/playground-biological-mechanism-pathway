@@ -1,0 +1,25 @@
+{
+  "title": "Example: a fictional leaf-cell signal",
+  "width": 560,
+  "height": 315,
+  "width_mm": 150,
+  "compartments": [
+    {"id":"cytosol","label":"Cytosol","x":12,"y":12,"w":536,"h":288,"evidence":["localization"]}
+  ],
+  "nodes": [
+    {"id":"sensor","label":"Sensor S","kind":"protein","compartment":"cytosol","x":52,"y":97,"w":125,"h":52,"evidence":["localization"]},
+    {"id":"relay","label":"Relay R","kind":"protein","compartment":"cytosol","x":355,"y":97,"w":125,"h":52,"evidence":["localization"]},
+    {"id":"partner","label":"Partner P","kind":"protein","compartment":"cytosol","x":355,"y":218,"w":125,"h":52,"evidence":["localization"]}
+  ],
+  "edges": [
+    {"id":"signal","source":"sensor","target":"relay","kind":"activate","evidence":["activation"]},
+    {"id":"feedback","source":"relay","target":"sensor","kind":"inhibit","via":[[417.5,58],[114.5,58]],"evidence":["inhibition"]},
+    {"id":"contact","source":"partner","target":"relay","kind":"bind","evidence":["binding"]}
+  ],
+  "sources": [
+    {"id":"localization","file":"source.txt","locator":"line 2","quote":"In the model leaf cell, Sensor S, Relay R and Partner P are proteins in the cytosol."},
+    {"id":"activation","file":"source.txt","locator":"line 3","quote":"Sensor S activates Relay R."},
+    {"id":"inhibition","file":"source.txt","locator":"line 4","quote":"Relay R inhibits Sensor S in a feedback loop."},
+    {"id":"binding","file":"source.txt","locator":"line 5","quote":"Partner P binds Relay R. The source assigns no direction to binding."}
+  ]
+}

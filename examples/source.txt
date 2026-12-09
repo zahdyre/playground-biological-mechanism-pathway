@@ -1,0 +1,5 @@
+Fictional teaching material, version 1. These names and relationships describe an invented model.
+In the model leaf cell, Sensor S, Relay R and Partner P are proteins in the cytosol.
+Sensor S activates Relay R.
+Relay R inhibits Sensor S in a feedback loop.
+Partner P binds Relay R. The source assigns no direction to binding.
